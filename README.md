@@ -1,16 +1,78 @@
-# React + Vite
+# ToggleSwitch Component Documentation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+The `ToggleSwitch` component is a reusable React component that provides an interactive toggle button interface. It allows users to switch between two states (ON/OFF) with a visual indication of the current state.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Component Details
 
-## React Compiler
+### Import
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```jsx
+import ToggleSwitch from "./Components/ToggleSwitch/ToggleSwitch";
+```
 
-## Expanding the ESLint configuration
+### Props
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This component does not accept any props. It manages its own internal state.
+
+### State
+
+- **`btnText`** (boolean): Tracks the toggle state. Defaults to `false` (OFF state).
+
+### Features
+
+- **Click-to-Toggle**: Click the toggle switch to toggle between ON and OFF states
+- **Visual Feedback**: Displays the current state with dynamic CSS classes
+- **Text Display**: Shows "ON" or "OFF" text based on the current state
+- **Styled Component**: Uses CSS classes for customizable styling
+
+## Usage
+
+```jsx
+import ToggleSwitch from "./Components/ToggleSwitch/ToggleSwitch";
+
+function App() {
+  return (
+    <div>
+      <ToggleSwitch />
+    </div>
+  );
+}
+
+export default App;
+```
+
+## Behavior
+
+1. The component renders as a toggle switch container
+2. Clicking anywhere on the switch toggles the internal state
+3. The switch dynamically applies CSS classes: `on` or `off` based on the current state
+4. The state text ("ON" or "OFF") updates in real-time
+
+## CSS Classes
+
+The component uses the following CSS classes for styling:
+
+- `.toggle-switch`: Main container for the toggle switch
+- `.switch`: The switch element that changes state
+- `.switch.on`: Applied when the toggle is active (ON)
+- `.switch.off`: Applied when the toggle is inactive (OFF)
+- `.switch-state`: The text display element showing current state
+
+## Styling
+
+Styling is defined in `ToggleSwitch.css`. You can customize the appearance by modifying the CSS classes mentioned above.
+
+## Example
+
+```jsx
+<ToggleSwitch />
+```
+
+When clicked, the toggle will switch between:
+
+- OFF state (default) → ON state
+- ON state → OFF state
+
+The state text will update accordingly to reflect the current toggle position.
